@@ -9,11 +9,23 @@ A Discord bot for our College Football 27 dynasty league.
 | `/matchups [week]`   | Show user games for a week, no pings                           |
 | `/announce [week]`   | Post a week's matchups and ping each coach (Manage Server only) |
 | `/coaches`           | List every coach and their team                                |
+| `/standings [season]` | Each coach's overall and conference record, plus their last bowl/playoff result |
+| `/results [team] [season]` | A team's full season with scores (team defaults to your own) |
+| `/awards [season]`   | Champions, award winners and All-Americans from the **Awards** tab |
 | `/ping`              | Check the bot is alive                                         |
 | `/uptime`            | How long the bot has been running                              |
 | `/help`              | List commands                                                  |
 
-`week` defaults to `current_week` on the sheet's **Config** tab.
+`week` defaults to `current_week` and `season` to `current_season` on the sheet's **Config** tab.
+Every season stays in the sheet, so `/standings season:2026` still works after you move on to 2027.
+
+### Starting a new season
+
+1. **Config**: set `current_season` to the new year and `current_week` to `0`.
+2. **Games**: add each user team's new schedule with the new `season` and `status = Scheduled`.
+3. **Coach_History**: if a coach changed teams, end their old row (`end_season`) and add a new one;
+   also update their `team_id` on **Users**. Past seasons use Coach_History, so old standings stay right.
+4. **Awards**: add the new season's winners at season end with the new `season`.
 
 ## The dynasty sheet
 
@@ -25,6 +37,9 @@ Google can take a few minutes to publish edits.
 - **Games**: enter each user team's schedule preseason with `status = Scheduled`, then fill in
   scores and set `status = Final` as weeks are played. A user with no game in a week is on a bye.
 - **Config**: `current_season` and `current_week`.
+- **Awards**: one row per award. For awards not in the dropdown use `Other` and put the real name
+  in `notes`, e.g. `Jet Award (WR)`. All-Americans use `All-American` with notes like `1st Team HB`.
+- **Coach_History**: which team each coach had in each season (`end_season` blank = current).
 
 ## Project layout
 

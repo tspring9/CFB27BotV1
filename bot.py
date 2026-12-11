@@ -12,6 +12,7 @@ log = logging.getLogger("cfb27bot")
 EXTENSIONS = [
     "cogs.general",
     "cogs.dynasty",
+    "cogs.season",
 ]
 
 
